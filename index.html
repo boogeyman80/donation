@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Me Get Followed by @heyyvance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            color: #ffdc80;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 15px 0;
+            color: #ffdc80;
+        }
+        
+        .profile-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+        }
+        
+        .profile-image-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+        
+        .upload-overlay:hover {
+            opacity: 1;
+        }
+        
+        .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .upload-text {
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0 10px;
+        }
+        
+        .profile-info {
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+        }
+        
+        .goal-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+        }
+        
+        .goal-amount {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #ffdc80;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin: 10px 0;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #ffdc80, #fcaf45);
+            border-radius: 12px;
+            transition: width 1.5s ease-in-out;
+            position: relative;
+        }
+        
+        .progress-bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: progressShine 2s infinite;
+        }
+        
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .donation-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+        }
+        
+        .donation-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .donation-option {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            transition: transform 0.3s, background 0.3s;
+            cursor: pointer;
+        }
+        
+        .donation-option:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .donation-amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #ffdc80;
+        }
+        
+        .donate-button {
+            background: #405de6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .donate-button:hover {
+            background: #3448c5;
+            transform: scale(1.05);
+        }
+        
+        .payment-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            border: 2px solid #ffdc80;
+        }
+        
+        .payment-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #ffdc80;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+        
+        .copy-btn {
+            background: #405de6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: #3448c5;
+        }
+        
+        .security-notice {
+            background: rgba(255, 220, 128, 0.2);
+            border: 1px solid #ffdc80;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        
+        .testimonials {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+        }
+        
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 500px;
+            font-style: italic;
+        }
+        
+        .faq-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            text-align: left;
+        }
+        
+        .faq-item {
+            margin: 15px 0;
+        }
+        
+        .faq-question {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ffdc80;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 20px;
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .social-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: background 0.3s;
+        }
+        
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .locked-notice {
+            color: #ffdc80;
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .recent-donations {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .donation-item {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .empty-donations {
+            padding: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-info {
+                text-align: center;
+            }
+            
+            .goal-amount {
+                font-size: 2.8rem;
+            }
+        }
+        
+        #fileInput {
+            display: none;
+        }
+        
+        .donation-processing {
+            display: none;
+            margin-top: 15px;
+            font-style: italic;
+            color: #ffdc80;
+        }
+        
+        .name-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+            margin: 10px 0;
+            width: 200px;
+            text-align: center;
+        }
+        
+        .name-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 2px solid #4cc9f0;
+            display: none;
+        }
+        
+        .admin-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4cc9f0;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+        }
+        
+        .admin-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .admin-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+            min-width: 150px;
+        }
+        
+        .admin-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .admin-button {
+            background: #4cc9f0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .admin-button:hover {
+            background: #3aa8d8;
+        }
+        
+        .admin-donations-list {
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .admin-donation-item {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .delete-btn {
+            background: #e1306c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .delete-btn:hover {
+            background: #c13584;
+        }
+        
+        .currency-note {
+            font-size: 0.9rem;
+            color: #ffdc80;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <button class="admin-toggle" id="adminToggle">Admin</button>
+    
+    <div class="container">
+        <header>
+            <h1>Help Me Get Followed by @heyyvance</h1>
+            <p>This small donation will help make my Instagram dreams come true!</p>
+        </header>
+        
+        <section class="profile-section">
+            <div class="profile-image-container">
+                <img src="https://via.placeholder.com/200" alt="Your Profile Picture" class="profile-image" id="profileImage">
+                <div class="upload-overlay" id="uploadOverlay">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-text">Upload Profile Picture</div>
+                </div>
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+            <div class="profile-info">
+                <h2>About This Mission</h2>
+                <p>I'm a huge fan of @heyyvance's content, and getting a follow from them would mean everything to me. With just a small donation, you can help make this happen and be part of this special moment!</p>
+                <p class="locked-notice" id="lockedNotice">🔒 Profile picture locked - cannot be changed</p>
+            </div>
+        </section>
+        
+        <section class="goal-section">
+            <h2>Campaign Goal</h2>
+            <div class="goal-amount">KES 150</div>
+            <p>Help me reach my goal in Kenyan Shillings!</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p>Raised so far: <span id="raisedAmount">KES 0</span> / KES 150</p>
+            
+            <div class="recent-donations" id="recentDonations">
+                <h3>Recent Donations</h3>
+                <div id="donationList">
+                    <div class="empty-donations">No donations yet. Be the first to support!</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="payment-section">
+            <h2>Send Your Donation</h2>
+            <p>Use this payment number to support this campaign</p>
+            
+            <div class="payment-number" id="paymentNumber">0741 968 027</div>
+            <button class="copy-btn" id="copyBtn">Copy Number</button>
+            
+            <div class="security-notice">
+                <strong>Security Notice:</strong> Only use this number for donations. Be cautious of scams and never share your personal information.
+            </div>
+        </section>
+        
+        <section class="donation-section">
+            <h2>Make a Donation</h2>
+            <p>Every shilling counts towards making this dream come true!</p>
+            
+            <input type="text" class="name-input" id="donorName" placeholder="Your name (optional)">
+            
+            <div class="donation-options">
+                <div class="donation-option" data-amount="50">
+                    <h3>Basic Support</h3>
+                    <div class="donation-amount">KES 50</div>
+                    <p>Great way to show your support</p>
+                    <button class="donate-button" data-amount="50">Donate KES 50</button>
+                </div>
+                
+                <div class="donation-option" data-amount="100">
+                    <h3>Generous Donation</h3>
+                    <div class="donation-amount">KES 100</div>
+                    <p>Amazing support for the cause</p>
+                    <button class="donate-button" data-amount="100">Donate KES 100</button>
+                </div>
+                
+                <div class="donation-option" data-amount="150">
+                    <h3>Full Support</h3>
+                    <div class="donation-amount">KES 150</div>
+                    <p>Complete the goal in one donation!</p>
+                    <button class="donate-button" data-amount="150">Donate KES 150</button>
+                </div>
+            </div>
+            
+            <div class="currency-note">* Approximately $1 = KES 150</div>
+            
+            <div class="donation-processing" id="donationProcessing">
+                Processing your donation...
+            </div>
+        </section>
+        
+        <!-- Admin Panel -->
+        <section class="admin-panel" id="adminPanel">
+            <h2>Admin Panel - Manage Donations</h2>
+            
+            <div class="admin-form">
+                <input type="text" class="admin-input" id="adminDonorName" placeholder="Donor Name">
+                <input type="number" class="admin-input" id="adminDonationAmount" placeholder="Amount (KES)">
+                <button class="admin-button" id="addDonationBtn">Add Donation</button>
+            </div>
+            
+            <div class="admin-donations-list" id="adminDonationsList">
+                <h3>All Donations</h3>
+                <div id="adminDonationItems">
+                    <!-- Admin donation items will appear here -->
+                </div>
+            </div>
+        </section>
+        
+        <section class="testimonials">
+            <h2>What Supporters Say</h2>
+            <div class="testimonial">
+                <p>"I'm planning to donate soon! This seems like a fun way to support someone's Instagram dreams."</p>
+                <p>- Future supporter</p>
+            </div>
+        </section>
+        
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">Why Kenyan Shillings?</div>
+                <p>I'm based in Kenya, so it's easier for me to receive donations in local currency. The goal is approximately $1 USD.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What happens with the money?</div>
+                <p>If we exceed the KES 150 goal, all additional funds will be donated to a charity that supports digital creators.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What if @heyyvance doesn't follow you?</div>
+                <p>I'll keep trying! And all donors will receive updates on the campaign progress.</p>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Thank you for helping make this Instagram dream come true!</p>
+            <div class="social-links">
+                <a href="#" class="social-link">My Instagram</a>
+                <a href="#" class="social-link">Contact Me</a>
+            </div>
+            <p>&copy; 2023 Follow Campaign. All dreams reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Profile picture upload functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileImage = document.getElementById('profileImage');
+            const uploadOverlay = document.getElementById('uploadOverlay');
+            const fileInput = document.getElementById('fileInput');
+            const lockedNotice = document.getElementById('lockedNotice');
+            const progressBar = document.getElementById('progressBar');
+            const raisedAmount = document.getElementById('raisedAmount');
+            const copyBtn = document.getElementById('copyBtn');
+            const donationProcessing = document.getElementById('donationProcessing');
+            const donationList = document.getElementById('donationList');
+            const donorNameInput = document.getElementById('donorName');
+            const adminToggle = document.getElementById('adminToggle');
+            const adminPanel = document.getElementById('adminPanel');
+            const adminDonorName = document.getElementById('adminDonorName');
+            const adminDonationAmount = document.getElementById('adminDonationAmount');
+            const addDonationBtn = document.getElementById('addDonationBtn');
+            const adminDonationItems = document.getElementById('adminDonationItems');
+            
+            let currentAmount = 0;
+            const goalAmount = 150; // KES 150 ≈ $1
+            let profilePictureSet = false;
+            let allDonations = []; // Store all donations for admin panel
+            
+            // Profile picture upload
+            uploadOverlay.addEventListener('click', function() {
+                if (!profilePictureSet) {
+                    fileInput.click();
+                }
+            });
+            
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        profileImage.src = e.target.result;
+                        profilePictureSet = true;
+                        uploadOverlay.style.display = 'none';
+                        lockedNotice.style.display = 'block';
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // Copy payment number functionality
+            copyBtn.addEventListener('click', function() {
+                const textToCopy = '0741968027';
+                
+                navigator.clipboard.writeText(textToCopy).then(function() {
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = 'Copied!';
+                    copyBtn.style.background = '#4CAF50';
+                    
+                    setTimeout(function() {
+                        copyBtn.textContent = originalText;
+                        copyBtn.style.background = '#405de6';
+                    }, 2000);
+                }).catch(function(err) {
+                    console.error('Could not copy text: ', err);
+                    alert('Could not copy number. Please manually copy: 0741968027');
+                });
+            });
+            
+            // Donation button functionality
+            const donateButtons = document.querySelectorAll('.donate-button');
+            donateButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const amount = parseInt(this.getAttribute('data-amount'));
+                    const donorName = donorNameInput.value.trim() || 'Anonymous';
+                    processDonation(amount, donorName);
+                });
+            });
+            
+            // Admin panel toggle
+            adminToggle.addEventListener('click', function() {
+                const isVisible = adminPanel.style.display === 'block';
+                adminPanel.style.display = isVisible ? 'none' : 'block';
+                adminToggle.textContent = isVisible ? 'Admin' : 'Close Admin';
+                adminToggle.style.background = isVisible ? '#4cc9f0' : '#e1306c';
+            });
+            
+            // Add donation via admin panel
+            addDonationBtn.addEventListener('click', function() {
+                const donorName = adminDonorName.value.trim() || 'Anonymous';
+                const amount = parseInt(adminDonationAmount.value);
+                
+                if (amount && amount > 0) {
+                    addDonation(amount, donorName, true);
+                    adminDonorName.value = '';
+                    adminDonationAmount.value = '';
+                } else {
+                    alert('Please enter a valid donation amount');
+                }
+            });
+            
+            // Realistic donation processing
+            function processDonation(amount, donorName) {
+                // Show processing message
+                donationProcessing.style.display = 'block';
+                
+                // Disable buttons during processing
+                donateButtons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.6';
+                });
+                
+                // Simulate processing time (2-4 seconds)
+                const processingTime = 2000 + Math.random() * 2000;
+                
+                setTimeout(() => {
+                    // Add donation
+                    addDonation(amount, donorName, false);
+                    
+                    // Clear the name input
+                    donorNameInput.value = '';
+                    
+                    // Re-enable buttons after a delay
+                    setTimeout(() => {
+                        donationProcessing.style.display = 'none';
+                        donationProcessing.textContent = 'Processing your donation...';
+                        donationProcessing.style.color = '#ffdc80';
+                        
+                        donateButtons.forEach(btn => {
+                            btn.disabled = false;
+                            btn.style.opacity = '1';
+                        });
+                    }, 3000);
+                    
+                }, processingTime);
+            }
+            
+            // Add donation to the system
+            function addDonation(amount, donorName, isAdmin) {
+                // Update donation count and amount
+                currentAmount += amount;
+                
+                // Store donation
+                const donation = {
+                    id: Date.now(),
+                    name: donorName,
+                    amount: amount,
+                    timestamp: new Date().toLocaleString()
+                };
+                allDonations.push(donation);
+                
+                // Add to recent donations list
+                addDonationToList(donation);
+                
+                // Add to admin donations list
+                addDonationToAdminList(donation);
+                
+                // Update progress bar
+                updateProgress();
+                
+                // Show success message if not from admin
+                if (!isAdmin) {
+                    donationProcessing.textContent = `Thank you for your KES ${amount} donation, ${donorName}!`;
+                    donationProcessing.style.color = '#4CAF50';
+                }
+            }
+            
+            // Add donation to the public donations list
+            function addDonationToList(donation) {
+                // Remove the "no donations" message if it exists
+                const emptyMessage = donationList.querySelector('.empty-donations');
+                if (emptyMessage) {
+                    emptyMessage.remove();
+                }
+                
+                const donationItem = document.createElement('div');
+                donationItem.className = 'donation-item';
+                donationItem.innerHTML = `
+                    <span>${donation.name}</span>
+                    <span>KES ${donation.amount}</span>
+                `;
+                
+                donationList.appendChild(donationItem);
+                
+                // Scroll to bottom of donations list
+                const recentDonations = document.getElementById('recentDonations');
+                recentDonations.scrollTop = recentDonations.scrollHeight;
+            }
+            
+            // Add donation to the admin donations list
+            function addDonationToAdminList(donation) {
+                const donationItem = document.createElement('div');
+                donationItem.className = 'admin-donation-item';
+                donationItem.innerHTML = `
+                    <div>
+                        <strong>${donation.name}</strong>
+                        <div>KES ${donation.amount} - ${donation.timestamp}</div>
+                    </div>
+                    <button class="delete-btn" data-id="${donation.id}">Delete</button>
+                `;
+                
+                adminDonationItems.appendChild(donationItem);
+                
+                // Add delete functionality
+                const deleteBtn = donationItem.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', function() {
+                    const donationId = parseInt(this.getAttribute('data-id'));
+                    deleteDonation(donationId);
+                });
+            }
+            
+            // Delete a donation
+            function deleteDonation(donationId) {
+                // Find the donation index
+                const donationIndex = allDonations.findIndex(d => d.id === donationId);
+                if (donationIndex !== -1) {
+                    // Remove from amount
+                    currentAmount -= allDonations[donationIndex].amount;
+                    
+                    // Remove from array
+                    allDonations.splice(donationIndex, 1);
+                    
+                    // Refresh both lists
+                    refreshDonationLists();
+                    
+                    // Update progress
+                    updateProgress();
+                }
+            }
+            
+            // Refresh both donation lists
+            function refreshDonationLists() {
+                // Clear both lists
+                donationList.innerHTML = '';
+                adminDonationItems.innerHTML = '';
+                
+                // Add header to admin list
+                const adminHeader = document.createElement('h3');
+                adminHeader.textContent = 'All Donations';
+                adminDonationItems.appendChild(adminHeader);
+                
+                // Rebuild both lists
+                if (allDonations.length === 0) {
+                    donationList.innerHTML = '<div class="empty-donations">No donations yet. Be the first to support!</div>';
+                } else {
+                    allDonations.forEach(donation => {
+                        addDonationToList(donation);
+                        addDonationToAdminList(donation);
+                    });
+                }
+            }
+            
+            // Update progress bar
+            function updateProgress() {
+                const percentage = Math.min((currentAmount / goalAmount) * 100, 100);
+                progressBar.style.width = percentage + '%';
+                raisedAmount.textContent = 'KES ' + currentAmount;
+                
+                if (currentAmount >= goalAmount) {
+                    progressBar.style.background = '#4CAF50';
+                    
+                    // Show celebration message if goal is reached
+                    if (currentAmount === goalAmount) {
+                        setTimeout(() => {
+                            alert("🎉 Goal reached! Thank you to all our donors! 🎉");
+                        }, 500);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
